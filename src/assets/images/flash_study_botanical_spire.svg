@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#F5F0E6" />
+      <stop offset="100%" stop-color="#E7DFD0" />
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#paper)" />
+  <rect x="44" y="44" width="812" height="1112" fill="none" stroke="#221F1B" stroke-width="1.5" opacity="0.7" />
+  <rect x="56" y="56" width="788" height="1088" fill="none" stroke="#221F1B" stroke-width="0.75" opacity="0.4" />
+  <!-- Geometric celestial frame -->
+  <g stroke="#181613" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="450" cy="490" r="245" stroke-width="1.4" opacity="0.85" />
+    <circle cx="450" cy="490" r="215" stroke-width="0.8" stroke-dasharray="4 7" opacity="0.6" />
+    <line x1="450" y1="150" x2="450" y2="960" stroke-width="1" opacity="0.5" />
+    <line x1="160" y1="490" x2="740" y2="490" stroke-width="0.8" opacity="0.35" />
+    <!-- Ornamental dagger / botanical spire -->
+    <path d="M450 185 L466 365 L450 865 L434 365 Z" fill="#181613" fill-opacity="0.06" stroke-width="2" />
+    <line x1="450" y1="185" x2="450" y2="865" stroke-width="1.4" />
+    <!-- Crossguard -->
+    <path d="M355 365 Q402 342 450 365 Q498 342 545 365 Q498 386 450 365 Q402 386 355 365 Z" fill="#181613" fill-opacity="0.12" stroke-width="2" />
+    <!-- Botanical crescent leaves -->
+    <path d="M450 490 C360 440, 290 520, 275 610 C340 595, 405 560, 450 490 Z" fill="#181613" fill-opacity="0.08" stroke-width="2" />
+    <path d="M450 490 C540 440, 610 520, 625 610 C560 595, 495 560, 450 490 Z" fill="#181613" fill-opacity="0.08" stroke-width="2" />
+    <path d="M450 615 C385 595, 330 650, 325 725 C380 710, 425 675, 450 615 Z" fill="#181613" fill-opacity="0.07" stroke-width="1.8" />
+    <path d="M450 615 C515 595, 570 650, 575 725 C520 710, 475 675, 450 615 Z" fill="#181613" fill-opacity="0.07" stroke-width="1.8" />
+    <!-- Upper crescent moon -->
+    <path d="M450 250 A44 44 0 1 0 492 310 A34 34 0 1 1 450 250 Z" fill="#181613" fill-opacity="0.88" stroke-width="1.2" />
+    <!-- Radiating starburst ticks -->
+    <circle cx="450" cy="490" r="14" fill="#181613" />
+    <circle cx="450" cy="490" r="28" stroke-width="1.4" />
+    <circle cx="450" cy="915" r="7" fill="#181613" />
+    <circle cx="450" cy="942" r="4" fill="#181613" />
+    <circle cx="450" cy="962" r="2.5" fill="#181613" />
+  </g>
+  <g font-family="Georgia, serif" fill="#2A2621" text-anchor="middle" opacity="0.72">
+    <text x="450" y="1062" font-size="18" letter-spacing="6">PLATE I — BOTANICAL SPIRE STUDY</text>
+    <text x="450" y="1094" font-size="12" letter-spacing="3.5" opacity="0.7">CUSTOM FLASH CONCEPT · ARCHIVAL INK STUDY</text>
+  </g>
+</svg>

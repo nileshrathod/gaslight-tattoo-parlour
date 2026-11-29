@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Gaslight Tattoo Parlour — Custom Tattoos &amp; Piercing in Regina, SK</title>
+    <meta
+      name="description"
+      content="Gaslight Tattoo Parlour at 1620 Albert Street in Regina, Saskatchewan. Explore custom electric tattoo portfolios, body piercing services, and studio consultation enquiries."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gaslight Tattoo Parlour" />
+    <meta property="og:title" content="Gaslight Tattoo Parlour — Custom Tattoos &amp; Piercing in Regina, SK" />
+    <meta
+      property="og:description"
+      content="Custom electric tattooing and body piercing at 1620 Albert Street, Regina, Saskatchewan. View curated artwork galleries and submit a consultation enquiry."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gaslight Tattoo Parlour — Regina, Saskatchewan" />
+    <meta
+      name="twitter:description"
+      content="Custom electric tattooing and body piercing at 1620 Albert Street, Regina, SK."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('gaslight_theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TattooParlor",
+        "name": "Gaslight Tattoo Parlour",
+        "telephone": "+1-306-545-8118",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1620 Albert Street",
+          "addressLocality": "Regina",
+          "addressRegion": "SK",
+          "postalCode": "S4P 2S6",
+          "addressCountry": "CA"
+        },
+        "sameAs": [
+          "https://www.facebook.com/gaslighttattooparlour/",
+          "https://www.instagram.com/gaslighttattooparlour/"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F6F4F0] text-[#141311] dark:bg-[#0A0A0A] dark:text-[#F3F1EC] antialiased selection:bg-[#8C6A34]/20 selection:text-[#141311] dark:selection:bg-[#B8935A]/30 dark:selection:text-[#F3F1EC]">
+    <div id="root"></div>
+    <script>
+      (function (l) {
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(
+            null,
+            '',
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

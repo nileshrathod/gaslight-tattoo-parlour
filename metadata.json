@@ -1,0 +1,8 @@
+{
+  "name": "Gaslight Tattoo Parlour",
+  "description": "Custom electric tattooing and body piercing parlour at 1620 Albert Street, Regina, Saskatchewan. Editorial portfolio, artist showcases, consultation enquiries, and gallery management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
