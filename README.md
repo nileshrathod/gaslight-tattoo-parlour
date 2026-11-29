@@ -57,8 +57,10 @@ This repository includes an automated GitHub Actions workflow at `.github/workfl
 
 ### How Subpath Assets & Client-Side Routing Work
 
-- `vite.config.ts` reads `VITE_BASE_PATH` (defaulting to `/` locally and `/${repository-name}/` in GitHub Actions).
-- All local artwork paths resolve through `src/utils/assetUrl.ts` using `import.meta.env.BASE_URL`, so images work cleanly under both `/gaslight-tattoo-parlour/` and a root custom domain.
+- `.github/workflows/deploy-pages.yml` reads `steps.pages.outputs.base_path` from `actions/configure-pages@v5` and falls back to `/`.
+  - On custom domains (such as `https://gaslight.krusone.com/`), `base_path` is empty so Vite automatically builds with `base: '/'` and `dist/404.html` uses `pathSegmentsToKeep = 0`.
+  - On default `*.github.io/<repo>/` project sites, `base_path` is `/<repo>` so Vite automatically builds with `base: '/<repo>/'` and `dist/404.html` uses `pathSegmentsToKeep = 1`.
+- All local artwork paths resolve through `src/utils/assetUrl.ts` using `import.meta.env.BASE_URL`, so images work cleanly under both a root custom domain and a subpath.
 - `vite.config.ts` copies `src/assets/` into `dist/src/assets/` and emits both `dist/.nojekyll` and a base-depth-aware `dist/404.html` SPA fallback paired with the path-restoration script in `index.html`. Direct visits and browser refreshes on nested routes (such as `/gallery`, `/artists/:slug`, or `/admin/gallery`) resolve reliably.
 
 ## Demonstration vs. Production Scope
@@ -80,13 +82,6 @@ GitHub Pages hosts static frontend assets only and cannot execute server-side AP
    - Database persistence (PostgreSQL or Firestore) with backups and audit history.
    - A spam-protected backend endpoint (e.g., Turnstile/reCAPTCHA + transactional email) to deliver real consultation enquiries to Gaslight Tattoo Parlour.
 
-## Connecting a Future Krusone Subdomain
+## Custom Domain (`https://gaslight.krusone.com/`)
 
-No `CNAME` file is committed yet so the project deploys cleanly under the default GitHub Pages URL first. When ready to connect a dedicated subdomain (for example, `gaslight.krusone.com`):
-
-1. **Configure DNS** at the `krusone.com` DNS provider: add a `CNAME` record pointing your chosen subdomain to `<github-username>.github.io`.
-2. **Set Repository Base Path Variable:** In GitHub **Settings → Secrets and variables → Actions → Variables**, add `VITE_BASE_PATH` with value `/`.
-3. **Configure Custom Domain in GitHub Pages:** In **Settings → Pages → Custom domain**, enter the confirmed subdomain and enable **Enforce HTTPS** once DNS propagates.
-4. **Update `public/sitemap.xml`** with the final `https://<subdomain>.krusone.com/...` URLs and re-run the deploy workflow.
-
-No application routing or asset code changes are required to switch between the GitHub Pages subpath and the custom subdomain.
+With `gaslight.krusone.com` configured in GitHub **Settings → Pages → Custom domain**, the Actions workflow automatically detects the root base path (`/`) via `actions/configure-pages@v5` and verifies every generated JS/CSS reference in `dist/index.html` before uploading the Pages artifact. No manual `VITE_BASE_PATH` repository variable is required unless you explicitly want to override the detected path.
