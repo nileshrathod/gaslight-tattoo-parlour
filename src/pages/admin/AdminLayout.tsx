@@ -75,19 +75,19 @@ export function AdminLayout() {
         </div>
       </header>
 
-      {/* Honest Demo Storage Disclosure Banner (Admin Only) */}
+      {/* Honest Local-Only Editor Disclosure Banner (Admin Only) */}
       <div className="border-b border-[#E2DDD4] dark:border-[#1E1E1E] bg-[#EFECE6] dark:bg-[#131210] px-4 sm:px-6 py-2.5 text-xs text-[#544E45] dark:text-[#B4ACA0] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Database className="w-3.5 h-3.5 text-[#8C6A34] dark:text-[#C8A468] shrink-0" aria-hidden="true" />
           <span>
-            <strong>Local Demo Storage Active:</strong> Edits persist in this browser (localStorage + IndexedDB). Production publishing requires authenticated backend APIs and cloud object storage.
+            <strong>Local-Only Demo Editor:</strong> Edits save only in this browser (localStorage + IndexedDB) and do not automatically update the deployed website for other visitors.
           </span>
         </div>
         <Link
           to="/admin/settings"
           className="underline underline-offset-4 font-medium text-[#141311] dark:text-[#F3F1EC] whitespace-nowrap"
         >
-          Production Readiness Notes
+          Static Publishing Notes
         </Link>
       </div>
 

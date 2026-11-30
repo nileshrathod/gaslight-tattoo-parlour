@@ -12,12 +12,12 @@ const DB_VERSION = 1;
 const MEDIA_STORE = 'media_blobs';
 
 /**
- * Production Architecture Note:
- * This adapter interface defines the boundary between UI state and persistence.
- * In this client demonstration, LocalBrowserStorageAdapter stores metadata in
- * localStorage and binary image/video blobs in IndexedDB.
- * For production, swap this adapter with a server-backed REST/GraphQL client
- * talking to authenticated object storage (S3 / R2 / GCS) and PostgreSQL/Firestore.
+ * Local-First Static Architecture Note:
+ * This adapter isolates UI state from persistence. In this static client demonstration,
+ * LocalBrowserStorageAdapter stores local-only preview edits in localStorage and
+ * uploaded media blobs in IndexedDB. Browser edits never update the deployed site
+ * for other visitors; permanent public changes are committed in src/data/seedData.ts
+ * and src/assets/images/, rebuilt, and redeployed via GitHub Pages.
  */
 export interface StudioStorageAdapter {
   readonly mode: 'local-demo' | 'cloud-production';

@@ -1,7 +1,7 @@
 /**
- * Resolves static local asset paths beneath Vite's configured BASE_URL so images
- * load reliably on root domains (e.g., AI Studio preview or future custom subdomain)
- * AND GitHub Pages project subpaths (e.g., /gaslight-tattoo-parlour/).
+ * Resolves static local asset paths beneath Vite's configured BASE_URL ("/")
+ * so images load reliably on local dev previews and the custom root domain
+ * (https://gaslight.krusone.com/).
  */
 export function resolveAssetUrl(path?: string): string | undefined {
   if (!path) return path;

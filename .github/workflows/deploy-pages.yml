@@ -22,11 +22,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -39,42 +34,36 @@ jobs:
         run: bun run lint
 
       - name: Configure GitHub Pages
-        id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build production bundle
-        env:
-          # Automatically uses "/" when a custom domain (e.g. https://gaslight.krusone.com/)
-          # is configured (actions/configure-pages outputs empty base_path), or "/<repo>/"
-          # on default *.github.io project sites. Can still be overridden via vars.VITE_BASE_PATH.
-          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH != '' && vars.VITE_BASE_PATH || steps.pages.outputs.base_path || '/' }}
-        run: |
-          echo "Resolved VITE_BASE_PATH=${VITE_BASE_PATH}"
-          bun run build
+      - name: Build production bundle for root custom domain
+        run: bun run build
 
-      - name: Verify required build outputs and asset references
-        env:
-          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH != '' && vars.VITE_BASE_PATH || steps.pages.outputs.base_path || '/' }}
+      - name: Verify required build outputs and root asset references
         run: |
           set -e
           test -f dist/index.html
           test -f dist/404.html
           test -f dist/.nojekyll
+          test -f dist/favicon.svg
+          test -f dist/robots.txt
+          test -f dist/sitemap.xml
           test -d dist/src/assets/images
-          node -e '
+          bun -e '
             const fs = require("fs");
             const path = require("path");
-            const rawBase = (process.env.VITE_BASE_PATH || "/").trim();
-            const base = rawBase === "/" || rawBase === "" ? "/" : "/" + rawBase.replace(/^\/+|\/+$/g, "") + "/";
             const html = fs.readFileSync("dist/index.html", "utf8");
-            const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^https?:\/\//.test(u));
-            if (refs.length === 0) throw new Error("No local asset references found in dist/index.html");
+            const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+              .map((m) => m[1])
+              .filter((u) => !/^https?:\/\//.test(u));
+            if (refs.length === 0) {
+              throw new Error("No local asset references found in dist/index.html");
+            }
             for (const ref of refs) {
-              if (!ref.startsWith(base)) {
-                throw new Error(`Asset ref "${ref}" does not match configured base "${base}"`);
+              if (!ref.startsWith("/")) {
+                throw new Error(`Asset ref "${ref}" must be root-relative ("/") for custom domain deployment`);
               }
-              const rel = ref.slice(base.length);
-              const full = path.join("dist", rel);
+              const full = path.join("dist", ref.slice(1));
               if (!fs.existsSync(full)) {
                 throw new Error(`Referenced asset missing in dist/: ${full} (from ${ref})`);
               }

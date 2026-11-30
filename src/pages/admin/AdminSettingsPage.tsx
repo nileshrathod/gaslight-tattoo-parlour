@@ -237,19 +237,23 @@ export function AdminSettingsPage() {
         </div>
       </section>
 
-      {/* Production Architecture Handover */}
+      {/* Static Local-First Publishing Notes */}
       <section className="p-6 sm:p-8 border border-[#E2DDD4] dark:border-[#1E1E1E] bg-white dark:bg-[#121212] space-y-3 text-sm">
-        <h2 className="font-serif text-2xl sm:text-3xl">Production Readiness Architecture</h2>
+        <h2 className="font-serif text-2xl sm:text-3xl">Local-First Static Publishing Workflow</h2>
         <p className="text-[#544E45] dark:text-[#A8A196] leading-relaxed">
-          All admin CRUD, uploads, and settings flow through <code>StudioStorageAdapter</code> in{' '}
-          <code>src/services/storageAdapter.ts</code>. Currently it uses browser-local{' '}
-          <code>localStorage</code> and <code>IndexedDB</code> for zero-setup client demonstration. Before public launch, swap the adapter with a backend implementation providing:
+          This client demonstration runs 100% statically with zero external databases, authentication servers, or paid services. Edits made inside Studio Admin persist only in this browser via{' '}
+          <code>localStorage</code> and <code>IndexedDB</code> and do not automatically update the live site for other visitors.
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-[#544E45] dark:text-[#A8A196]">
-          <li>Authenticated studio admin sessions (OAuth / passkey / RBAC) protecting all <code>/admin/*</code> API mutations.</li>
-          <li>Direct-to-object-storage presigned uploads (S3 / Cloudflare R2 / GCS) with server-side MIME &amp; malware scanning and automated AVIF/WebP derivative generation.</li>
-          <li>Managed database persistence (PostgreSQL or Firestore) with audit logs and automated backups.</li>
-          <li>Server-side consultation enquiry route with rate limiting, CAPTCHA/Turnstile spam protection, and authenticated email delivery to Gaslight Tattoo Parlour.</li>
+          <li>
+            <strong>Permanent public updates:</strong> Export your JSON configuration, place approved images into <code>src/assets/images/</code>, update <code>src/data/seedData.ts</code>, rebuild, and push to GitHub Pages.
+          </li>
+          <li>
+            <strong>No embedded passwords:</strong> Admin tools intentionally omit hardcoded client-side passwords, which cannot protect public static bundles.
+          </li>
+          <li>
+            <strong>Optional future upgrade:</strong> Only after client approval, <code>StudioStorageAdapter</code> in <code>src/services/storageAdapter.ts</code> can be connected to a dedicated backend for online multi-user publishing, cloud media storage, and server-side email delivery.
+          </li>
         </ul>
       </section>
     </div>

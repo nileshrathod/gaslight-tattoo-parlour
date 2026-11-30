@@ -17,6 +17,12 @@ npm-debug.log*
 .env.*
 !.env.example
 *.local
+*.pem
+*.key
+*service-account*.json
+firebase-applet-config.json
+.firebase/
+firebase-debug.log*
 
 # OS & Editor Files
 .DS_Store
